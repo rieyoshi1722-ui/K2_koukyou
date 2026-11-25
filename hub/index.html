@@ -33,7 +33,8 @@ var SUBJ = { "公民":["#b8322a","#eba9a3"], "英語":["#1f6fb8","#a3c6ea"], "�
 var NEW = [
   ["公民", "", "公民 一問一答", "国際経済・日本経済 ・ 冊子 p.25-44 + 課題プリント③④ ・ 470問", "ichimon/komin/"],
   ["公共", "", "公共 一問一答", "経済・金融・財政 ・ 冊子 p.1-14 ・ 265問", "ichimon/kokyo-keizai/"],
-  ["英語", "", "論理・表現 一問一答", "Lesson 7-1〜8-2 ・ 問題・ポイント・単語", "ichimon/eigo2/"]
+  ["英語", "", "論理・表現 一問一答", "Lesson 7-1〜8-2 ・ 問題・ポイント・単語", "ichimon/eigo2/"],
+  ["古典", "", "古典 一問一答", "文法・敬語・更級日記・平家物語 ・ 解説つき ・ 148問", "ichimon/koten-tankyu/"]
 ];
 var OLD = [
   ["公共", "", "憲法 一問一答", "ichimon/kenpo/"],
@@ -66,5 +67,3 @@ var lead = document.createElement("p"); lead.className = "lead"; lead.textConten
 section("今回の期末テスト用", "big", NEW, function (i) { return card(i[0], i[1], i[2], i[3], i[4], false); });
 section("これまでのドリル(中間テストまで)", "old", OLD, function (i) { return card(i[0], i[1], i[2], "", i[3], true); });
 </script>
-
-</body></html>
