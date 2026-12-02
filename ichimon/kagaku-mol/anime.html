@@ -155,13 +155,15 @@ function pickVoice(){var v=speechSynthesis.getVoices().filter(function(x){return
 if(tts){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function say(t){t=t.replace(/CH₄/g,'シーエイチフォー').replace(/CO₂/g,'シーオーツー').replace(/H₂O/g,'エイチツーオー').replace(/H₂/g,'エイチツー').replace(/O₂/g,'オーツー').replace(/[HOC]/g,function(c){return {H:'エイチ',O:'オー',C:'シー'}[c]});
  return t.replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/＋/g,' プラス ').replace(/→/g,' から ').replace(/個/g,'こ').replace(/・/g,'、').replace(/mol/g,'モル').replace(/[①-⑨]/g,'').replace(/[◯✕]/g,'')}
+function stopSpeech(){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}}
+function note(){var l=$('lines');if(!l||document.getElementById('nt'))return;var d=document.createElement('p');d.id='nt';d.className='w show';d.textContent='音が出ないときは、iPhone横の消音スイッチ(オレンジが見えたらオフ)を切って、🔁を押してね。';l.appendChild(d)}
 function showLine(i){var p=document.getElementById('ln'+i);if(p)p.classList.add('show')}
-function speakOnly(t){if(!tts||!snd)return;try{speechSynthesis.cancel()}catch(e){}var u=new SpeechSynthesisUtterance(say(t));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u)}
+function speakOnly(t){if(!tts||!snd)return;stopSpeech();var u=new SpeechSynthesisUtterance(say(t));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u)}
 function startLines(texts,speak){var my=++nar,failed=false,shown=0;
- if(tts){try{speechSynthesis.cancel()}catch(e){}}
+ if(tts){stopSpeech();}
  function timed(from){for(var i=from;i<texts.length;i++)(function(k){setTimeout(function(){if(my===nar)showLine(k)},250+(k-from)*700)})(i)}
  if(!(tts&&snd&&speak)){timed(0);return}
- setTimeout(function(){if(my===nar&&shown===0){failed=true;try{speechSynthesis.cancel()}catch(e){}timed(0)}},2500);
+ setTimeout(function(){if(my===nar&&shown===0){failed=true;stopSpeech();timed(0);note()}},2500);
  function go(i){if(my!==nar||failed||i>=texts.length)return;var u=new SpeechSynthesisUtterance(say(texts[i]));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;
   u.onstart=function(){shown++;showLine(i)};
   u.onend=function(){setTimeout(function(){go(i+1)},250)};
@@ -172,7 +174,7 @@ function unlock(){if(!tts)return;try{var u=new SpeechSynthesisUtterance('あ');u
 document.addEventListener('pointerdown',unlock,{once:true,capture:true});
 function setSnd(on){snd=on;$('snd').textContent=on?'🔊':'🔇';$('snd').classList.toggle('off',!on)}
 if(!tts){$('snd').style.display='none';$('rep').style.display='none'}
-$('snd').onclick=function(){setSnd(!snd);if(!snd){nar++;try{speechSynthesis.cancel()}catch(e){}curTexts.forEach(function(_,i){showLine(i)})}else renarrate()};
+$('snd').onclick=function(){setSnd(!snd);if(!snd){nar++;stopSpeech();curTexts.forEach(function(_,i){showLine(i)})}else renarrate()};
 $('rep').onclick=function(){setSnd(true);renarrate()};
 function renarrate(){var s=STEPS[cur];if(s.inter){speakOnly('プラスマイナスのボタンで、係数をかえて、左右の原子の数をそろえよう。');return}
  document.querySelectorAll('#lines p').forEach(function(p){p.classList.remove('show')});startLines(curTexts,true)}
