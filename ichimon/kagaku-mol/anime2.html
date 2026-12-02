@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>化学反応式 アニメ解説② 係数・応用</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4ef;--card:#fff;--ink:#1d2a22;--soft:#5d6b62;--line:#d5e2d8;--g:#2e7d4f;--gbg:#e3f1e8;--ng:#b3261e;--ngbg:#fdecea;--key:#fff3cf;--keyink:#5a4300;--H:#fff;--O:#ffb4a8;--C:#c9ccd1;--a:min(8.6vh,34px,4.4vw)}
+@media (prefers-color-scheme:dark){:root{--bg:#121a15;--card:#1b2620;--ink:#e8f0ea;--soft:#9db0a3;--line:#33443a;--g:#a9d4bb;--gbg:#223a2b;--ng:#ffb4ab;--ngbg:#4a2320;--key:#4a3b12;--keyink:#ffe9a8;--H:#3a4a41;--O:#7a3b33;--C:#4a4f55}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;height:100dvh}
+#app{height:100dvh;display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.stage,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:0;min-width:0}
+.stage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.6vh;padding:6px;overflow:hidden;position:relative}
+.stage.in>*{animation:fin .5s both}
+.panel{display:flex;flex-direction:column;padding:8px 10px}
+.ttl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:var(--g);font-size:clamp(14px,4.6vh,19px);line-height:1.3;margin:0 0 4px}
+.lines{flex:1;overflow:auto;font-size:clamp(11.5px,3.7vh,14.5px);line-height:1.6;min-height:0}
+.lines p{margin:0 0 .45em;opacity:0}.lines p.show{opacity:1;animation:fin .5s both}
+.ttlrow{display:flex;gap:4px;align-items:flex-start}.ttlrow .ttl{flex:1}.sb{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--gbg);color:var(--g);font-size:15px;cursor:pointer;padding:0}.sb.off{opacity:.55}
+.lines .w{background:var(--ngbg);color:var(--ng);border-radius:8px;padding:3px 7px;font-weight:700}
+.lines .k{background:var(--key);color:var(--keyink);border-radius:8px;padding:3px 7px;font-weight:700}
+.nav{display:flex;gap:6px;align-items:center;margin-top:4px}
+.nav button,.tabs button,.hbtn{font:inherit;font-weight:700;border:0;border-radius:10px;cursor:pointer}
+.nav .prev{background:var(--gbg);color:var(--g);padding:0 10px;height:clamp(32px,10vh,40px)}
+.nav .next{flex:1;background:var(--g);color:var(--card);height:clamp(32px,10vh,40px);font-size:clamp(13px,4vh,16px)}
+.nav button:disabled{opacity:.35}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--g);transform:scale(1.3)}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* atoms */
+.at{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--ink);font-weight:900;color:var(--ink);font-size:calc(var(--a)*.36);width:calc(var(--a)*.8);height:calc(var(--a)*.8);margin-right:calc(var(--a)*-.16);background:var(--H);font-family:"Zen Maru Gothic",sans-serif}
+.at.O{background:var(--O);width:var(--a);height:var(--a)}.at.C{background:var(--C);width:var(--a);height:var(--a)}
+.mol{display:inline-flex;align-items:center;padding-right:calc(var(--a)*.16)}
+.mol.c2{flex-direction:column;gap:1px;padding:0}.mol .r{display:flex;justify-content:center;padding-right:calc(var(--a)*.16)}
+.eq.wide{--a:calc(min(8.6vh,34px,4.4vw)*.72)}
+.mol.lay{flex-direction:column;gap:1px;padding:0}.mol .r{display:flex;justify-content:center;padding-right:calc(var(--a)*.16)}
+.at.sm{width:calc(var(--a)*.62);height:calc(var(--a)*.62);font-size:calc(var(--a)*.3);margin-right:-2px}.at.sm.C{width:calc(var(--a)*.7);height:calc(var(--a)*.7)}
+.cf.fr{font-size:calc(var(--a)*.7)}
+/* equation */
+.eq{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.2vw,12px);flex-wrap:nowrap}
+.op{font-weight:900;font-size:calc(var(--a)*.7)}
+.sp{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;padding:2px 4px}
+.sp.pulse{animation:pulse 1s 2}
+@keyframes pulse{50%{background:var(--key);transform:scale(1.07)}}
+.cw{display:flex;align-items:center;gap:4px}
+.cf{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:calc(var(--a)*.95);color:var(--g);line-height:1}
+.cp{display:flex;flex-direction:column;gap:3px;align-items:center}
+.more{font-size:calc(var(--a)*.4);color:var(--soft)}
+.fm{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:calc(var(--a)*.55)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;width:var(--a);height:var(--a);border:2px dashed var(--ng);border-radius:50%;color:var(--ng);font-weight:900;margin-left:4px}
+.ctl{display:flex;align-items:center;gap:3px;margin-top:2px}
+.ctl button{width:calc(var(--a)*.8);height:calc(var(--a)*.8);border-radius:8px;border:0;background:var(--gbg);color:var(--g);font-size:calc(var(--a)*.6);font-weight:900;line-height:1;cursor:pointer}
+.ctl b{min-width:1.2em;text-align:center;font-size:calc(var(--a)*.6)}
+/* counts */
+.cnts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.cnt{display:flex;align-items:center;gap:5px;border-radius:10px;padding:3px 8px;font-size:clamp(11px,3.6vh,14px);font-weight:700;border:2px solid transparent}
+.cnt.ok{background:var(--gbg);color:var(--g);border-color:var(--g)}
+.cnt.ng{background:var(--ngbg);color:var(--ng);border-color:var(--ng)}
+.cnt b{font-family:"Zen Maru Gothic",sans-serif;font-size:1.2em}
+.cnt em{font-style:normal;font-weight:900}
+.stage.win{box-shadow:0 0 0 3px var(--g) inset}
+/* motion */
+.m{position:relative;width:100%;flex:1;min-height:0;max-height:62vh}
+.m .at{position:absolute;margin:0;transform:translate(-50%,-50%);left:calc(var(--x)*1% + var(--dx)*var(--a)*.72);top:calc(var(--y)*1%);transition:left 1.1s ease-in-out,top 1.1s ease-in-out}
+.m.nt .at{transition:none}
+.m.jig .at{animation:jig .35s infinite alternate}
+@keyframes jig{from{transform:translate(-50%,-50%) rotate(-12deg)}to{transform:translate(-45%,-55%) rotate(12deg)}}
+.cap{font-weight:700;font-size:clamp(11.5px,3.8vh,15px);text-align:center;min-height:1.5em}
+.res{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(13px,4.6vh,19px);color:var(--g);text-align:center;opacity:0;transition:opacity .5s;min-height:1.4em}
+.res.on{opacity:1}
+.replay{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--gbg);color:var(--g);padding:3px 12px;cursor:pointer;font-size:clamp(11px,3.4vh,13px)}
+/* table */
+table{border-collapse:collapse;font-size:clamp(11px,3.6vh,14px)}
+th,td{border:1px solid var(--line);padding:3px 10px;text-align:center}th{background:var(--gbg)}
+/* interactive */
+.tabs{display:flex;gap:6px;margin:2px 0 6px}
+.tabs button{padding:4px 10px;background:var(--gbg);color:var(--g);font-size:clamp(11px,3.5vh,13px)}
+.tabs button.on{background:var(--g);color:var(--card)}
+.st{font-weight:700;border-radius:8px;padding:4px 8px;margin-top:2px}
+.st.ok{background:var(--gbg);color:var(--g)}.st.ng{background:var(--ngbg);color:var(--ng)}.st.mid{background:var(--key);color:var(--keyink)}
+.hbtn{background:none;color:var(--soft);text-decoration:underline;padding:2px 0;font-size:clamp(11px,3.4vh,13px)}
+#rot{display:none;position:fixed;inset:0;background:var(--bg);z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;font-weight:700;font-size:18px;padding:20px}
+#rot span{font-size:56px;display:inline-block;animation:tilt 1.6s infinite alternate}
+@keyframes tilt{from{transform:rotate(0)}to{transform:rotate(-90deg)}}
+@media (orientation:portrait){#rot{display:flex}}
+@media (max-width:760px){#app{grid-template-columns:1.7fr 1fr}.eq.wide{--a:calc(min(8.6vh,34px,4.4vw)*.62)}.eq .op{margin:0 -1px}.cnt{padding:2px 6px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lines p.show{opacity:1}}
+</style></head><body>
+<div id="rot"><span>📱</span>スマホを<br>横向きにしてね</div>
+<div id="app">
+ <div class="stage in" id="stage"></div>
+ <div class="panel">
+  <div class="ttlrow"><h1 class="ttl" id="ttl"></h1><button class="sb" id="rep" aria-label="もう一度、音声を聞く" title="もう一度聞く">🔁</button><button class="sb" id="snd" aria-label="音声のオン・オフ" title="音声オン・オフ">🔊</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="nav"><button class="prev" id="prev">◀ 戻る</button><button class="next" id="next">次へ ▶</button></div>
+  <div class="dots" id="dots"></div>
+ </div>
+</div>
+<script>
+var COMP={"H₂":{H:2},"O₂":{O:2},"H₂O":{H:2,O:1},"CH₄":{C:1,H:4},"CO₂":{C:1,O:2},"C₂H₆":{C:2,H:6},"C₃H₈":{C:3,H:8}};
+var ATOMS={"H₂":["H","H"],"O₂":["O","O"],"H₂O":["H","O","H"],"CO₂":["O","C","O"]};
+var LAY={"CH₄":[["H","H"],["H","C","H"]],"C₂H₆":[["H","H","H"],["C","C"],["H","H","H"]],"C₃H₈":[["H","H","H","H"],["C","C","C"],["H","H","H","H"]]};
+var RX={meth:{name:"メタン",L:["CH₄","O₂"],R:["CO₂","H₂O"],ans:[1,2,1,2],hint:"CとHを先に合わせて、Oは最後に数えよう。"},
+ prop:{name:"プロパン",L:["C₃H₈","O₂"],R:["CO₂","H₂O"],ans:[1,5,3,4],hint:"C、H、Oの順に合わせよう。"},
+ etha:{name:"エタン(分数)",L:["C₂H₆","O₂"],R:["CO₂","H₂O"],ans:[2,7,4,6],hint:"O₂が分数になったら、全部を2倍しよう。"}};
+var $=function(i){return document.getElementById(i)};
+function atom(x,sm){return '<span class="at '+x+(sm?' sm':'')+'">'+x+'</span>'}
+function mol(f){if(LAY[f])return '<span class="mol lay">'+LAY[f].map(function(r){return '<span class="r">'+r.map(function(x){return atom(x,1)}).join('')+'</span>'}).join('')+'</span>';
+ return '<span class="mol">'+ATOMS[f].map(function(x){return atom(x)}).join('')+'</span>'}
+function lab(n){return n===3.5?'7/2':String(n)}
+function eq(rx,co,o){o=o||{};var sp=rx.L.concat(rx.R),h='<div class="eq wide">';
+ sp.forEach(function(f,i){
+  if(i===rx.L.length)h+='<span class="op">→</span>';else if(i>0)h+='<span class="op">＋</span>';
+  var n=co[i],cp='',m=Math.max(1,Math.floor(n));for(var k=0;k<Math.min(m,3);k++)cp+=mol(f);if(n>3&&n!==3.5)cp+='<span class="more">…</span>';
+  var pu=(o.chg===i||o.chg===-2)?' pulse':'';
+  h+='<div class="sp'+pu+'"><div class="cw">'+((n>1||n===3.5)?'<span class="cf'+(n===3.5?' fr':'')+'">'+lab(n)+'</span>':'')+'<div class="cp">'+cp+'</div></div><div class="fm">'+f+'</div>';
+  if(o.ctrl)h+='<div class="ctl"><button data-i="'+i+'" data-d="-1" aria-label="へらす">−</button><b>'+n+'</b><button data-i="'+i+'" data-d="1" aria-label="ふやす">＋</button></div>';
+  h+='</div>'});
+ return h+'</div>'}
+function tally(rx,co){var els=['C','H','O'],out=[];
+ els.forEach(function(e){var l=0,r=0,has=false;
+  rx.L.forEach(function(f,i){var c=COMP[f][e]||0;if(c)has=true;l+=c*co[i]});
+  rx.R.forEach(function(f,i){var c=COMP[f][e]||0;if(c)has=true;r+=c*co[rx.L.length+i]});
+  if(has)out.push({e:e,l:l,r:r,ok:l===r})});return out}
+function cnts(rx,co){return '<div class="cnts">'+tally(rx,co).map(function(t){return '<div class="cnt '+(t.ok?'ok':'ng')+'"><b>'+t.e+'</b><span>左 '+t.l+'個</span><span>右 '+t.r+'個</span><em>'+(t.ok?'◯ 同じ':'✕ ちがう')+'</em></div>'}).join('')+'</div>'}
+function st(rx,co,o){return function(){return eq(rx,co,o)+cnts(rx,co)}}
+var M=RX.meth,P=RX.prop,E=RX.etha,motionTimers=[];
+var interRx='meth',interCo=[1,1,1,1],hint=false;
+var STEPS=[
+ {t:'① メタンの燃焼:式を書く',l:['メタンCH₄が燃えると、二酸化炭素CO₂と水H₂Oができます。','燃えるには、酸素O₂が必要です。','式にすると、こうなります。まだ係数がバラバラで、左右の原子の数がそろっていません。'],s:st(M,[1,1,1,1])},
+ {t:'① コツ:複雑な化学式を1にする',l:['原子の種類が多いCH₄の係数を、まず1にします。','Cを数えます。左は1個、右のCO₂にも1個。','Cは、もうそろっています。'],s:st(M,[1,1,1,1],{chg:0})},
+ {t:'① Hを合わせる',l:['Hは、左のCH₄に4個あります。','右のHは、H₂Oにだけあります。H₂Oが2個なら、2×2で4個。','だから、H₂Oの係数を2にします。'],s:st(M,[1,1,1,2],{chg:3})},
+ {t:'① Oは最後に合わせる',l:['右のOを数えます。CO₂に2個、H₂Oが2個で2個。合わせて4個です。','O₂は1個にOが2個。4個にするには、O₂を2個にします。','ぴったり、そろいました！',['k','CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O']],s:st(M,[1,2,1,2],{chg:1}),win:1},
+ {t:'② プロパンの燃焼:Cを合わせる',l:['プロパンC₃H₈が燃える式です。','C₃H₈を1にします。','C₃H₈にCは3個。だから、CO₂の係数は3です。'],s:st(P,[1,1,3,1],{chg:2})},
+ {t:'② Hを合わせる',l:['C₃H₈にHは8個。','H₂Oは1個にHが2個。8個にするには、H₂Oを4個にします。','だから、H₂Oの係数は4です。'],s:st(P,[1,1,3,4],{chg:3})},
+ {t:'② Oを合わせる',l:['右のOを数えます。CO₂が3個で、Oは6個。H₂Oが4個で、Oは4個。','合わせて10個。O₂は1個に2個だから、5個にします。',['k','C₃H₈ ＋ 5O₂ → 3CO₂ ＋ 4H₂O'],'「係数の1も書いて」と言われたら、C₃H₈の前に1も書きます。'],s:st(P,[1,5,3,4],{chg:1}),win:1},
+ {t:'③ 分数が出る式:Cを合わせる',l:['エタンC₂H₆が燃える式です。','C₂H₆を1にします。','Cは2個あるので、CO₂の係数は2です。'],s:st(E,[1,1,2,1],{chg:2})},
+ {t:'③ Hを合わせる',l:['C₂H₆にHは6個。','H₂Oは1個にHが2個。6個にするには、3個です。','H₂Oの係数は3です。'],s:st(E,[1,1,2,3],{chg:3})},
+ {t:'③ Oを合わせる…分数！',l:['右のOを数えます。CO₂が2個で4個、H₂Oが3個で3個。合わせて7個。','O₂は1個にOが2個。7を2でわると、2分の7。分数になりました！',['w','係数が分数のままでは、完成ではありません。']],s:st(E,[1,3.5,2,3],{chg:1})},
+ {t:'③ 全部を2倍して、整数にする',l:['すべての係数を、2倍します。','C₂H₆は2、O₂は7、CO₂は4、H₂Oは6になります。',['k','2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O'],'最後に点検。左はC4個、H12個、O14個。右も、C4個、H12個、O14個。ぴったり！'],s:st(E,[2,7,4,6],{chg:-2}),win:1},
+ {t:'④ 自分でやってみよう',l:[],inter:1,s:function(){return ''}}
+];
+function closer(){return RX[interRx]}
+function interHTML(){var rx=closer();return eq(rx,interCo,{ctrl:1})+cnts(rx,interCo)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function interStatus(){var rx=closer(),t=tally(rx,interCo),ok=t.every(function(x){return x.ok}),g=interCo.reduce(gcd,0),s=$('st'),stg=$('stage');
+ stg.classList.remove('win');
+ if(!ok){s.className='st ng';s.textContent='まだ合っていないよ。✕のところを見てね。'}
+ else if(g>1){s.className='st mid';s.textContent='そろったけど、もっと小さい数にできるよ。'}
+ else{s.className='st ok';s.textContent='🎉 せいかい！ 左右の原子の数がそろったよ。';stg.classList.add('win');if(!lastOk)speakOnly('i_win')}
+ lastOk=ok&&g<=1;
+ $('hint').textContent=hint?'💡 '+rx.hint:'ヒントを見る'}
+function interPanel(){
+ var h='<div class="tabs">'+Object.keys(RX).map(function(k){return '<button data-rx="'+k+'" class="'+(k===interRx?'on':'')+'">'+RX[k].name+'</button>'}).join('')+'</div>';
+ h+='<p>＋−で係数を変えて、左右の原子の数をそろえよう。</p><div class="st" id="st"></div><button class="hbtn" id="hint"></button>';
+ $('lines').innerHTML=h}
+function bindInter(){
+ $('stage').onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i;interCo[i]=Math.max(1,Math.min(8,interCo[i]+ +b.dataset.d));$('stage').className='stage';$('stage').innerHTML=interHTML();interStatus()};
+ $('lines').onclick=function(e){var t=e.target.closest('button[data-rx]');if(t){interRx=t.dataset.rx;lastOk=false;interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();$('stage').className='stage in';$('stage').innerHTML=interHTML();interStatus();return}
+  if(e.target.id==='hint'){hint=!hint;interStatus()}}}
+var AU=new Audio(),snd=true,nar=0,curTexts=[];AU.preload='auto';
+function stopSpeech(){try{AU.onplaying=null;AU.onended=null;AU.onerror=null;AU.pause()}catch(e){}}
+function note(){var l=$('lines');if(!l||document.getElementById('nt'))return;var d=document.createElement('p');d.id='nt';d.className='w show';d.textContent='音声は、右上の🔁を押すと流れます。(スマホの音量も見てね)';l.appendChild(d)}
+function showLine(i){var p=document.getElementById('ln'+i);if(p)p.classList.add('show')}
+function speakOnly(k){if(!snd)return;stopSpeech();AU.src='audio2/'+k+'.mp3';var p=AU.play();if(p&&p.catch)p.catch(function(){})}
+function startLines(texts,speak,pre){var my=++nar,failed=false,shown=0;
+ stopSpeech();
+ function timed(from){for(var i=from;i<texts.length;i++)(function(k){setTimeout(function(){if(my===nar)showLine(k)},250+(k-from)*700)})(i)}
+ if(!(snd&&speak)){timed(0);return}
+ setTimeout(function(){if(my===nar&&shown===0){failed=true;stopSpeech();timed(0);note()}},2500);
+ function go(i){if(my!==nar||failed||i>=texts.length)return;
+  AU.onplaying=function(){AU.onplaying=null;shown++;showLine(i)};
+  AU.onended=function(){setTimeout(function(){go(i+1)},250)};
+  AU.onerror=function(){if(my===nar){for(var k=i;k<texts.length;k++)showLine(k)}};
+  AU.src='audio2/'+pre+'_'+i+'.mp3';var p=AU.play();if(p&&p.catch)p.catch(function(){})}
+ go(0)}
+function setSnd(on){snd=on;$('snd').textContent=on?'🔊':'🔇';$('snd').classList.toggle('off',!on)}
+$('snd').onclick=function(){setSnd(!snd);if(!snd){nar++;stopSpeech();curTexts.forEach(function(_,i){showLine(i)})}else renarrate()};
+$('rep').onclick=function(){setSnd(true);renarrate()};
+function renarrate(){var s=STEPS[cur];if(s.inter){speakOnly('i_intro');return}
+ document.querySelectorAll('#lines p').forEach(function(p){p.classList.remove('show')});startLines(curTexts,true,cur)}
+var lastOk=false;
+var cur=0;
+function closer(){return RX[interRx]}
+function interHTML(){var rx=closer();return eq(rx,interCo,{ctrl:1})+cnts(rx,interCo)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function interStatus(){var rx=closer(),t=tally(rx,interCo),ok=t.every(function(x){return x.ok}),g=interCo.reduce(gcd,0),s=$('st'),stg=$('stage');
+ stg.classList.remove('win');
+ if(!ok){s.className='st ng';s.textContent='まだ合っていないよ。✕のところを見てね。'}
+ else if(g>1){s.className='st mid';s.textContent='そろったけど、もっと小さい数にできるよ。'}
+ else{s.className='st ok';s.textContent='🎉 せいかい！ 左右の原子の数がそろったよ。';stg.classList.add('win');if(!lastOk)speakOnly('i_win')}
+ lastOk=ok&&g<=1;
+ $('hint').textContent=hint?'💡 '+rx.hint:'ヒントを見る'}
+function interPanel(){
+ var h='<div class="tabs">'+Object.keys(RX).map(function(k){return '<button data-rx="'+k+'" class="'+(k===interRx?'on':'')+'">'+RX[k].name+'</button>'}).join('')+'</div>';
+ h+='<p>＋−で係数を変えて、左右の原子の数をそろえよう。</p><div class="st" id="st"></div><button class="hbtn" id="hint"></button>';
+ $('lines').innerHTML=h}
+function bindInter(){
+ $('stage').onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i;interCo[i]=Math.max(1,Math.min(6,interCo[i]+ +b.dataset.d));$('stage').className='stage';$('stage').innerHTML=interHTML();interStatus()};
+ $('lines').onclick=function(e){var t=e.target.closest('button[data-rx]');if(t){interRx=t.dataset.rx;lastOk=false;interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();$('stage').className='stage in';$('stage').innerHTML=interHTML();interStatus();return}
+  if(e.target.id==='hint'){hint=!hint;interStatus()}}}
+function render(){
+ motionTimers.forEach(clearTimeout);motionTimers=[];
+ var s=STEPS[cur],st=$('stage');
+ $('ttl').textContent=s.t;
+ st.onclick=null;$('lines').onclick=null;
+ st.className='stage in'+(s.win?' win':'');
+ if(s.inter){interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();st.innerHTML=interHTML();lastOk=false;interStatus();bindInter();curTexts=[];nar++;stopSpeech();speakOnly('i_intro')}
+ else{st.innerHTML=s.s();
+  curTexts=s.l.map(function(x){return Array.isArray(x)?x[1]:x});
+  $('lines').innerHTML=s.l.map(function(x,i){var c=Array.isArray(x)?x[0]:'',t=Array.isArray(x)?x[1]:x;return '<p id="ln'+i+'" class="'+c+'">'+t+'</p>'}).join('');
+  startLines(curTexts,true,cur);
+  if(s.after)s.after()}
+ $('prev').disabled=cur===0;
+ $('next').textContent=cur===STEPS.length-1?'はじめから ↺':'次へ ▶';
+ $('dots').innerHTML=STEPS.map(function(_,i){return '<i class="'+(i===cur?'on':'')+'"></i>'}).join('')}
+$('next').onclick=function(){cur=cur===STEPS.length-1?0:cur+1;render()};
+$('prev').onclick=function(){if(cur>0){cur--;render()}};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+render();
+</script></body></html>

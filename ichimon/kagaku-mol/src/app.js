@@ -85,6 +85,7 @@ function renderHome() {
     el("div", { class: "title-row" }, [el("h1", { text: "化学 一問一答" }), el("div", { class: "sub", text: "物質量・濃度・化学反応式 ・ " + CARDS.length + "問" })]),
     el("a", { class: "all-btn", href: "https://rieyoshi1722-ui.github.io/K2_koukyou/ichimon/kagaku-mol/kaisetsu.html", target: "_blank", rel: "noopener", text: "📖 まずここから！ 解説(モルと化学反応式)", style: "display:block;text-align:center;text-decoration:none" }),
     el("a", { class: "all-btn", href: "https://rieyoshi1722-ui.github.io/K2_koukyou/ichimon/kagaku-mol/anime.html", target: "_blank", rel: "noopener", text: "▶ 化学反応式アニメ(スマホ横向き)", style: "display:block;text-align:center;text-decoration:none" }),
+    el("a", { class: "all-btn", href: "https://rieyoshi1722-ui.github.io/K2_koukyou/ichimon/kagaku-mol/anime2.html", target: "_blank", rel: "noopener", text: "▶ 応用編アニメ(メタン・プロパン・分数)", style: "display:block;text-align:center;text-decoration:none" }),
     review,
     el("div", { class: "opt" }, [el("span", { text: "出す順番" }), el("div", { class: "seg", role: "group", "aria-label": "出す順番" }, optBtns)]),
     el("div", { class: "sec-list" }, secBtns),
