@@ -150,34 +150,27 @@ var STEPS=[
  {t:'係数は「molの比」',l:['2 : 1 : 2 は、分子の数の比です。','molの比も、同じ 2 : 1 : 2。',['k','水素2molと酸素1molで、水2molができる。'],'これが、量の計算のカギになります。'],s:function(){var c=[2,1,2];return eq(W,c)+'<table><tr><th></th><th>2H₂</th><th>O₂</th><th>2H₂O</th></tr><tr><th>分子の数</th><td>2個</td><td>1個</td><td>2個</td></tr><tr><th>物質量</th><td>2 mol</td><td>1 mol</td><td>2 mol</td></tr></table>'}},
  {t:'自分でやってみよう',l:[],inter:1,s:function(){return ''}}
 ];
-var tts='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined',snd=true,voice=null,nar=0,curTexts=[];
-function pickVoice(){var v=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)});voice=v.filter(function(x){return /kyoko|nanami|haruka|o-ren|google|female/i.test(x.name)})[0]||v[0]||null}
-if(tts){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t){t=t.replace(/CH₄/g,'シーエイチフォー').replace(/CO₂/g,'シーオーツー').replace(/H₂O/g,'エイチツーオー').replace(/H₂/g,'エイチツー').replace(/O₂/g,'オーツー').replace(/[HOC]/g,function(c){return {H:'エイチ',O:'オー',C:'シー'}[c]});
- return t.replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/＋/g,' プラス ').replace(/→/g,' から ').replace(/個/g,'こ').replace(/・/g,'、').replace(/mol/g,'モル').replace(/[①-⑨]/g,'').replace(/[◯✕]/g,'')}
-function stopSpeech(){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}}
-function note(){var l=$('lines');if(!l||document.getElementById('nt'))return;var d=document.createElement('p');d.id='nt';d.className='w show';d.textContent='音が出ないときは、iPhone横の消音スイッチ(オレンジが見えたらオフ)を切って、🔁を押してね。';l.appendChild(d)}
+var AU=new Audio(),snd=true,nar=0,curTexts=[];AU.preload='auto';
+function stopSpeech(){try{AU.onplaying=null;AU.onended=null;AU.onerror=null;AU.pause()}catch(e){}}
+function note(){var l=$('lines');if(!l||document.getElementById('nt'))return;var d=document.createElement('p');d.id='nt';d.className='w show';d.textContent='音声は、右上の🔁を押すと流れます。(スマホの音量も見てね)';l.appendChild(d)}
 function showLine(i){var p=document.getElementById('ln'+i);if(p)p.classList.add('show')}
-function speakOnly(t){if(!tts||!snd)return;stopSpeech();var u=new SpeechSynthesisUtterance(say(t));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u)}
-function startLines(texts,speak){var my=++nar,failed=false,shown=0;
- if(tts){stopSpeech();}
+function speakOnly(k){if(!snd)return;stopSpeech();AU.src='audio/'+k+'.mp3';var p=AU.play();if(p&&p.catch)p.catch(function(){})}
+function startLines(texts,speak,pre){var my=++nar,failed=false,shown=0;
+ stopSpeech();
  function timed(from){for(var i=from;i<texts.length;i++)(function(k){setTimeout(function(){if(my===nar)showLine(k)},250+(k-from)*700)})(i)}
- if(!(tts&&snd&&speak)){timed(0);return}
+ if(!(snd&&speak)){timed(0);return}
  setTimeout(function(){if(my===nar&&shown===0){failed=true;stopSpeech();timed(0);note()}},2500);
- function go(i){if(my!==nar||failed||i>=texts.length)return;var u=new SpeechSynthesisUtterance(say(texts[i]));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;
-  u.onstart=function(){shown++;showLine(i)};
-  u.onend=function(){setTimeout(function(){go(i+1)},250)};
-  u.onerror=function(){if(my===nar){for(var k=i;k<texts.length;k++)showLine(k)}};
-  speechSynthesis.speak(u)}
+ function go(i){if(my!==nar||failed||i>=texts.length)return;
+  AU.onplaying=function(){AU.onplaying=null;shown++;showLine(i)};
+  AU.onended=function(){setTimeout(function(){go(i+1)},250)};
+  AU.onerror=function(){if(my===nar){for(var k=i;k<texts.length;k++)showLine(k)}};
+  AU.src='audio/'+pre+'_'+i+'.mp3';var p=AU.play();if(p&&p.catch)p.catch(function(){})}
  go(0)}
-function unlock(){if(!tts)return;try{var u=new SpeechSynthesisUtterance('あ');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}}
-document.addEventListener('pointerdown',unlock,{once:true,capture:true});
 function setSnd(on){snd=on;$('snd').textContent=on?'🔊':'🔇';$('snd').classList.toggle('off',!on)}
-if(!tts){$('snd').style.display='none';$('rep').style.display='none'}
 $('snd').onclick=function(){setSnd(!snd);if(!snd){nar++;stopSpeech();curTexts.forEach(function(_,i){showLine(i)})}else renarrate()};
 $('rep').onclick=function(){setSnd(true);renarrate()};
-function renarrate(){var s=STEPS[cur];if(s.inter){speakOnly('プラスマイナスのボタンで、係数をかえて、左右の原子の数をそろえよう。');return}
- document.querySelectorAll('#lines p').forEach(function(p){p.classList.remove('show')});startLines(curTexts,true)}
+function renarrate(){var s=STEPS[cur];if(s.inter){speakOnly('i_intro');return}
+ document.querySelectorAll('#lines p').forEach(function(p){p.classList.remove('show')});startLines(curTexts,true,cur)}
 var lastOk=false;
 var cur=0;
 function closer(){return RX[interRx]}
@@ -187,7 +180,7 @@ function interStatus(){var rx=closer(),t=tally(rx,interCo),ok=t.every(function(x
  stg.classList.remove('win');
  if(!ok){s.className='st ng';s.textContent='まだ合っていないよ。✕のところを見てね。'}
  else if(g>1){s.className='st mid';s.textContent='そろったけど、もっと小さい数にできるよ。'}
- else{s.className='st ok';s.textContent='🎉 せいかい！ 左右の原子の数がそろったよ。';stg.classList.add('win');if(!lastOk)speakOnly('せいかい！ 左右の原子の数がそろったよ。')}
+ else{s.className='st ok';s.textContent='🎉 せいかい！ 左右の原子の数がそろったよ。';stg.classList.add('win');if(!lastOk)speakOnly('i_win')}
  lastOk=ok&&g<=1;
  $('hint').textContent=hint?'💡 '+rx.hint:'ヒントを見る'}
 function interPanel(){
@@ -204,11 +197,11 @@ function render(){
  $('ttl').textContent=s.t;
  st.onclick=null;$('lines').onclick=null;
  st.className='stage in'+(s.win?' win':'');
- if(s.inter){interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();st.innerHTML=interHTML();lastOk=false;interStatus();bindInter();curTexts=[];nar++;speakOnly('プラスマイナスのボタンで、係数をかえて、左右の原子の数をそろえよう。')}
+ if(s.inter){interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();st.innerHTML=interHTML();lastOk=false;interStatus();bindInter();curTexts=[];nar++;stopSpeech();speakOnly('i_intro')}
  else{st.innerHTML=s.s();
   curTexts=s.l.map(function(x){return Array.isArray(x)?x[1]:x});
   $('lines').innerHTML=s.l.map(function(x,i){var c=Array.isArray(x)?x[0]:'',t=Array.isArray(x)?x[1]:x;return '<p id="ln'+i+'" class="'+c+'">'+t+'</p>'}).join('');
-  startLines(curTexts,true);
+  startLines(curTexts,true,cur);
   if(s.after)s.after()}
  $('prev').disabled=cur===0;
  $('next').textContent=cur===STEPS.length-1?'はじめから ↺':'次へ ▶';
