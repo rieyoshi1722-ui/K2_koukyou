@@ -38,4 +38,5 @@ node tests/test.js
 - `ichimon/komin/` 公民 一問一答(国際経済①②・日本経済を1つにまとめた版、470問。一覧のボタンはこれ)
 - `ichimon/kokyo-keizai/` 公共 一問一答(冊子p.1-14 経済・金融・財政、265問)
 - `ichimon/koten-tankyu/` 古典探究 二学期期末 一問一答(解説つき)
+- `ichimon/kagaku-mol/` 化学 二学期期末 一問一答(解説つき・はじめに読む解説ページ)
 - `hub/` 二学期期末のドリル一覧(教科ボタンから各ドリルを開く)

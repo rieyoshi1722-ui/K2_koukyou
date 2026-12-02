@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>化学 解説 モルと化学反応式</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef4ef;--sheet:#fff;--ink:#1d2a22;--soft:#5d6b62;--line:#d5e2d8;--g:#2e7d4f;--gbg:#e3f1e8;--warn:#b3261e;--warnbg:#fdecea;--key:#fff3cf;--keyink:#5a4300;--H:#ffffff;--O:#ffb4a8;--C:#c9ccd1;--K:#d8c6f0;--Cl:#bfe6a8;--Fe:#e0b98a;--Na:#c3d6f5}
+@media (prefers-color-scheme:dark){:root{--paper:#121a15;--sheet:#1b2620;--ink:#e8f0ea;--soft:#9db0a3;--line:#33443a;--g:#a9d4bb;--gbg:#223a2b;--warn:#ffb4ab;--warnbg:#4a2320;--key:#4a3b12;--keyink:#ffe9a8;--H:#33403a;--O:#7a3b33;--C:#4a4f55;--K:#4d3a6b;--Cl:#38553a;--Fe:#6b4d2e;--Na:#2e456b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.85;font-size:16px;padding:max(14px,env(safe-area-inset-top)) 12px max(40px,env(safe-area-inset-bottom))}
+.w{max-width:720px;margin:0 auto}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;margin:6px 0 4px;color:var(--g)}
+.lead{color:var(--soft);font-size:14px;margin:0 0 14px}
+.toc{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.toc a{display:block;color:var(--g);text-decoration:none;font-weight:700;padding:3px 0}
+section{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;margin:0 0 8px;color:var(--g);display:flex;gap:8px;align-items:center}
+h2 .n{background:var(--g);color:var(--sheet);border-radius:999px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+h3{font-size:16px;margin:14px 0 4px;font-family:"Zen Maru Gothic",sans-serif}
+p{margin:6px 0}
+.key{background:var(--key);color:var(--keyink);border-radius:10px;padding:8px 12px;margin:10px 0;font-weight:700}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;margin:10px 0}
+.ok{background:var(--gbg);border-radius:10px;padding:8px 12px;margin:10px 0}
+.calc{background:var(--gbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px;overflow-x:auto}
+.calc div{white-space:nowrap}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mol{display:inline-flex;gap:0;align-items:center;margin:0 2px}
+.at{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);font-weight:900;font-size:13px;margin-right:-5px;color:var(--ink)}
+.at.H{background:var(--H);width:26px;height:26px;font-size:12px}.at.O{background:var(--O)}.at.C{background:var(--C)}.at.K{background:var(--K)}.at.Cl{background:var(--Cl)}.at.Fe{background:var(--Fe)}.at.Na{background:var(--Na)}
+.mol .at:last-child{margin-right:0}
+.op{font-weight:900;font-size:18px;margin:0 4px}
+.cap{font-size:12px;color:var(--soft);text-align:center;display:block}
+.col{display:inline-flex;flex-direction:column;align-items:center;margin:0 3px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+th{background:var(--gbg)}
+.fm{font-size:18px;font-weight:900;font-family:"Zen Maru Gothic",sans-serif}
+sub,sup{font-size:.7em}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}
+.box{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-weight:700;text-align:center;font-size:14px}
+.arr{font-size:12px;color:var(--soft);text-align:center;line-height:1.4}
+</style></head><body><div class="w">
+<h1>化学 解説:モルと化学反応式</h1>
+<p class="lead">「理屈がわからない」を、ここでなくします。上から順に読めば、わかるようになっています。(ドリルは、このあとでやってね)</p>
+
+<div class="toc"><b>もくじ</b>
+<a href="#s1">① 「mol(モル)」ってなに？</a>
+<a href="#s2">② 物質量の「3つの橋」</a>
+<a href="#s3">③ 化学反応式ってなに？ なぜ数字(係数)をつけるの？</a>
+<a href="#s4">④ 係数の決め方(手順)</a>
+<a href="#s5">⑤ 反応式のひみつ:係数は「molの比」</a>
+<a href="#s6">⑥ 量的関係の問題の解き方(4ステップ)</a>
+<a href="#s7">⑦ 溶液と濃度</a>
+<a href="#s8">⑧ よくあるまちがい</a>
+</div>
+
+<section id="s1"><h2><span class="n">1</span>「mol(モル)」ってなに？</h2>
+<p>原子や分子は、ちっちゃすぎて1個ずつ数えられません。そこで、<b>たくさんまとめて「1かたまり」と数える</b>ことにしました。これが mol(モル)です。</p>
+<div class="key">鉛筆12本＝1ダース　　粒子 6.0×10²³個＝1 mol</div>
+<p>6.0×10²³は、ものすごく大きな数です。「1ダース＝12個」と同じように、<b>「1mol＝6.0×10²³個のかたまり」</b>というだけの話です。この数を「アボガドロ定数」といいます。</p>
+<h3>1molの「重さ」は、どう決まる？</h3>
+<p>1molの重さのことを<b>モル質量(g/mol)</b>といいます。作り方は、とても簡単です。</p>
+<div class="key">モル質量＝(原子量・分子量・式量)の数字に「g/mol」をつけるだけ</div>
+<p>たとえば水H₂Oは、H＝1.0、O＝16なので、分子量は 1.0×2＋16＝18。だから <b>水1molは18g</b> です。</p>
+<table><tr><th>物質</th><th>計算</th><th>モル質量</th></tr>
+<tr><td>酸素 O₂</td><td>16×2</td><td>32 g/mol</td></tr>
+<tr><td>水 H₂O</td><td>1.0×2＋16</td><td>18 g/mol</td></tr>
+<tr><td>メタン CH₄</td><td>12＋1.0×4</td><td>16 g/mol</td></tr>
+<tr><td>二酸化炭素 CO₂</td><td>12＋16×2</td><td>44 g/mol</td></tr>
+<tr><td>プロパン C₃H₈</td><td>12×3＋1.0×8</td><td>44 g/mol</td></tr>
+<tr><td>水酸化ナトリウム NaOH</td><td>23＋16＋1.0</td><td>40 g/mol</td></tr></table>
+<h3>気体の1molは「体積」で決まる</h3>
+<p>気体は、<b>種類がちがっても、同じ温度・同じ圧力・同じ体積なら、分子の数が同じ</b>です(アボガドロの法則)。そして、0℃・1気圧(標準状態)では、気体1molは<b>22.4L</b>になります。これを<b>モル体積</b>といいます。</p>
+<div class="key">標準状態(0℃・1気圧)で、気体1mol＝22.4 L</div>
+<p>水素でも、ヘリウムでも、酸素でも、22.4Lなら1molです。</p>
+</section>
+
+<section id="s2"><h2><span class="n">2</span>物質量の「3つの橋」</h2>
+<p>「物質量(mol)」を真ん中の島だと思ってください。質量(g)・気体の体積(L)・粒子の数(個)の3つの島と、橋でつながっています。<b>橋をわたるたびに、かけ算かわり算をする</b>だけです。</p>
+<div class="flow"><div class="box">質量(g)</div><div class="arr">←×モル質量<br>÷モル質量→</div><div class="box" style="background:var(--key);color:var(--keyink)">物質量(mol)</div><div class="arr">×22.4L/mol→<br>←÷22.4L/mol</div><div class="box">気体の体積(L)<br>(標準状態)</div></div>
+<div class="flow"><div class="box" style="background:var(--key);color:var(--keyink)">物質量(mol)</div><div class="arr">×6.0×10²³/mol→<br>←÷6.0×10²³/mol</div><div class="box">粒子の数(個)</div></div>
+<div class="ok"><b>コツ</b>:「mol にするときは“わる”、molから別のものにするときは“かける”」と覚えます。<br>質量→粒子の数 のように、島から島へ行くときは、<b>必ず真ん中(mol)を通ります。</b></div>
+<h3>例:メタンCH₄ 8.0g は、標準状態で何L？(H=1.0、C=12)</h3>
+<div class="calc"><div>① モル質量＝12＋1.0×4＝16 g/mol</div><div>② 8.0 g ÷ 16 g/mol ＝ 0.50 mol　(質量→mol)</div><div>③ 22.4 L/mol × 0.50 mol ＝ 11.2 L → 11 L　(mol→体積)</div></div>
+</section>
+
+<section id="s3"><h2><span class="n">3</span>化学反応式ってなに？ なぜ数字(係数)をつけるの？</h2>
+<p>化学反応は、<b>原子の「組みかえ」</b>です。</p>
+<div class="key">レゴで作ったおもちゃを、いったんバラして、ちがう形に組みなおす。<br>ブロック(原子)は、なくなったり、増えたりしない！</div>
+<p>だから、<b>反応の前と後で、原子の種類も数も、ぴったり同じ</b>になるはずです。この「同じになるはず」を、式にしたのが化学反応式です。そのために、化学式の前に<b>数字(係数)</b>をつけて、数を合わせます。</p>
+<h3>水ができる反応で、やってみよう</h3>
+<p>水素H₂と酸素O₂が反応して、水H₂Oができます。</p>
+<div class="row"><span class="col"><span class="mol"><span class="at H">H</span><span class="at H">H</span></span></span><span class="op">＋</span><span class="col"><span class="mol"><span class="at O">O</span><span class="at O">O</span></span></span><span class="op">→</span><span class="col"><span class="mol"><span class="at H">H</span><span class="at O">O</span><span class="at H">H</span></span></span></div>
+<p class="fm">H₂ ＋ O₂ → H₂O</p>
+<p>原子を数えてみます。</p>
+<table><tr><th></th><th>左(反応前)</th><th>右(反応後)</th></tr><tr><td>H</td><td>2個</td><td>2個 ○</td></tr><tr><td>O</td><td>2個</td><td>1個 ✕</td></tr></table>
+<p>Oが合いません。右のOを2個にしたいので、<b>H₂Oを2個</b>にします(2H₂O)。</p>
+<div class="row"><span class="col"><span class="mol"><span class="at H">H</span><span class="at H">H</span></span></span><span class="op">＋</span><span class="col"><span class="mol"><span class="at O">O</span><span class="at O">O</span></span></span><span class="op">→</span><span class="col"><span class="mol"><span class="at H">H</span><span class="at O">O</span><span class="at H">H</span></span><span class="mol" style="margin-top:4px"><span class="at H">H</span><span class="at O">O</span><span class="at H">H</span></span></span></div>
+<table><tr><th></th><th>左</th><th>右(2H₂O)</th></tr><tr><td>H</td><td>2個</td><td>4個 ✕</td></tr><tr><td>O</td><td>2個</td><td>2個 ○</td></tr></table>
+<p>今度はHが合いません。左のHを4個にしたいので、<b>H₂を2個</b>にします(2H₂)。</p>
+<div class="row"><span class="col"><span class="mol"><span class="at H">H</span><span class="at H">H</span></span><span class="mol" style="margin-top:4px"><span class="at H">H</span><span class="at H">H</span></span></span><span class="op">＋</span><span class="col"><span class="mol"><span class="at O">O</span><span class="at O">O</span></span></span><span class="op">→</span><span class="col"><span class="mol"><span class="at H">H</span><span class="at O">O</span><span class="at H">H</span></span><span class="mol" style="margin-top:4px"><span class="at H">H</span><span class="at O">O</span><span class="at H">H</span></span></span></div>
+<p class="fm">2H₂ ＋ O₂ → 2H₂O</p>
+<table><tr><th></th><th>左</th><th>右</th></tr><tr><td>H</td><td>4個</td><td>4個 ○</td></tr><tr><td>O</td><td>2個</td><td>2個 ○</td></tr></table>
+<div class="ok">これで完成です！ 左右の原子の数が、ぴったり同じになりました。</div>
+<h3>「小さい数字」と「前の数字」は、ちがうもの</h3>
+<div class="warn"><b>いちばん大事な決まり</b><br>H₂ の右下の小さい「2」は、<b>1個の分子の中の原子の数</b>。これは物質の形そのものなので、<b>絶対に変えてはいけません</b>。<br>変えていいのは、<b>前につける大きな数字(係数)だけ</b>です。</div>
+<div class="calc"><div>2H₂O ＝ 「H₂Oが2個」</div><div>　H原子の数＝2×2＝4個　　O原子の数＝1×2＝2個</div><div>3CO₂ ＝ 「CO₂が3個」</div><div>　C原子の数＝1×3＝3個　　O原子の数＝2×3＝6個</div></div>
+<p>つまり、<b>「係数」×「小さい数字」＝原子の数</b>です。</p>
+</section>
+
+<section id="s4"><h2><span class="n">4</span>係数の決め方(手順)</h2>
+<p>いきなり全部を合わせるのは難しいので、<b>1種類の原子ずつ</b>合わせていきます。</p>
+<div class="key">① いちばん原子の種類が多い化学式の係数を、とりあえず「1」にする。<br>② 1つの原子に注目して、左右の数を合わせる。合ったら、次の原子へ。<br>③ 係数が分数になったら、全部を何倍かして、整数にする。</div>
+<h3>例1:メタンの燃焼　CH₄ ＋ O₂ → CO₂ ＋ H₂O</h3>
+<div class="calc"><div>① CH₄(C・Hの2種類)を「1」にする。</div><div>② C に注目:左は1個 → CO₂は「1」個。</div><div>　 H に注目:左は4個 → H₂Oは 2個 (2×2＝4)。</div><div>　 O に注目:右は 1×2＋2×1＝4個 → O₂は 2個 (2×2＝4)。</div></div>
+<p class="fm">CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</p>
+<h3>例2:係数が分数になるとき　C₂H₆ ＋ O₂ → CO₂ ＋ H₂O</h3>
+<div class="calc"><div>① C₂H₆を「1」にする。</div><div>② C:左2個 → CO₂は 2。</div><div>　 H:左6個 → H₂Oは 3 (2×3＝6)。</div><div>　 O:右は 2×2＋3＝7個 → O₂は 7÷2＝<b>7/2</b>(分数!)</div><div>③ 分数があるので、全部を2倍する。</div></div>
+<p class="fm">2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</p>
+<div class="ok"><b>最後の点検(かならず!)</b><br>左:C 4個・H 12個・O 14個　　右:C 4個・H 12個・O 14個(8＋6) → ぴったり ○</div>
+<div class="warn">「係数の1も省略せずに書け」と言われたら、<b>1も書きます</b>(例:1C₃H₈ ＋ 5O₂ → 3CO₂ ＋ 4H₂O)。言われなければ、1は書かなくてもOKです。</div>
+<h3>O₂の係数のコツ</h3>
+<p>酸素は、右側にいろいろな化学式から出てくるので、<b>最後に数える</b>と楽です。「右のOを全部たして、O₂は2つ分でOだから、2でわる」と覚えましょう。</p>
+</section>
+
+<section id="s5"><h2><span class="n">5</span>反応式のひみつ:係数は「molの比」</h2>
+<p>CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O は、こう読めます。</p>
+<div class="key">メタン1個と酸素2個が反応して、二酸化炭素1個と水2個ができる</div>
+<p>「自転車」で考えてみましょう。<b>フレーム1つと、車輪2つで、自転車1台</b>。これが「係数の比」です。</p>
+<p>では、フレーム<b>1ダース</b>と車輪<b>2ダース</b>なら？ 自転車が<b>1ダース</b>できます。比は同じです。</p>
+<p>molも「ダースの大きいバージョン」でした。だから、<b>係数の比は、molの比と同じ</b>です。</p>
+<div class="key">化学反応式の係数＝反応物・生成物の物質量(mol)の比＝(気体の)体積の比</div>
+<table><tr><th></th><th>CH₄</th><th>2O₂</th><th>CO₂</th><th>2H₂O</th></tr>
+<tr><td>分子の数</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>物質量(mol)</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>質量(g)</td><td>16</td><td>64</td><td>44</td><td>36</td></tr></table>
+<p>質量の合計は、反応前が16＋64＝<b>80g</b>、反応後が44＋36＝<b>80g</b>。同じになります(質量保存の法則)。</p>
+<div class="warn">ただし、<b>質量の比は係数の比ではありません</b>(16:64:44:36)。係数の比になるのは、<b>molの比</b>です。ここが、いちばんまちがえやすいところです。</div>
+</section>
+
+<section id="s6"><h2><span class="n">6</span>量的関係の問題の解き方(4ステップ)</h2>
+<div class="key">① 化学反応式の係数(molの比)に注目。係数にマークをつける。<br>② 質量(g)で与えられたら、モル質量でわって、mol にする。<br>③ 係数の比を使って、求めたい物質のmolを出す。<br>④ 聞かれている単位にもどす(質量なら×モル質量、体積なら×22.4)。</div>
+<h3>例題:メタンCH₄ 1.6g を燃やすと、CO₂は標準状態で何L、水は何gできる？(H=1.0、C=12、O=16)</h3>
+<div class="calc"><div>反応式:CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O　(係数 1 : 2 : 1 : 2)　…①</div><div>② CH₄:1.6 ÷ 16 ＝ 0.10 mol</div><div>③ CO₂:係数の比 1:1 → 0.10 mol</div><div>　 H₂O:係数の比 1:2 → 0.10×2＝0.20 mol</div><div>④ CO₂の体積:22.4 × 0.10 ＝ 2.24 → <b>2.2 L</b></div><div>　 H₂Oの質量:18 × 0.20 ＝ <b>3.6 g</b></div></div>
+<div class="ok"><b>道すじ</b>:質量 →(÷モル質量)→ mol →(係数の比)→ mol →(×22.4、または×モル質量)→ 答え</div>
+</section>
+
+<section id="s7"><h2><span class="n">7</span>溶液と濃度</h2>
+<p>砂糖水を作るとき、<b>とけている砂糖が「溶質」、とかしている水が「溶媒」</b>、できた砂糖水全体が「溶液」です。</p>
+<div class="key">溶質＋溶媒＝溶液</div>
+<h3>質量パーセント濃度</h3>
+<p>「溶液100gのうち、溶質が何gあるか」です。</p>
+<div class="key">質量パーセント濃度(%)＝溶質の質量÷<u>溶液</u>の質量×100</div>
+<div class="calc"><div>例:水100gに塩25gを溶かした。濃度は？</div><div>溶液の質量＝100＋25＝125 g (←水だけの100gではない!)</div><div>25 ÷ 125 × 100 ＝ <b>20 %</b></div></div>
+<h3>モル濃度</h3>
+<p>「溶液1Lの中に、溶質が何molあるか」です。単位は mol/L。</p>
+<div class="key">モル濃度(mol/L)＝溶質の物質量(mol)÷溶液の体積(<u>L</u>)</div>
+<div class="warn"><b>体積は「L」で計算!</b> mLのときは、1000でわってLにします。(100mL＝0.100L、500mL＝0.500L)</div>
+<div class="calc"><div>例:NaOH 1.0g を水に溶かして100mLにした。モル濃度は？(Na=23、O=16、H=1.0)</div><div>① モル質量＝23＋16＋1.0＝40 g/mol</div><div>② 1.0 ÷ 40 ＝ 0.025 mol</div><div>③ 100mL＝0.100 L → 0.025 ÷ 0.100 ＝ <b>0.25 mol/L</b></div></div>
+<p>逆に、モル濃度と体積から、溶質のmolを出すときは<b>かけ算</b>です(mol＝モル濃度×体積L)。</p>
+</section>
+
+<section id="s8"><h2><span class="n">8</span>よくあるまちがい</h2>
+<div class="warn"><b>プリントの手書きの答えに、まちがいがありました。</b><br>
+・p.7(1) 水100gに塩25g → 手書きは「25%」。<b>正しくは20%</b>(25÷125×100。分母は溶液の質量125g)。<br>
+・p.8 1(1) NaOH 1.0g の物質量 → 手書きは「40 mol」。40は<b>モル質量(g/mol)</b>。<b>正しくは 1.0÷40＝0.025 mol</b>。<br>
+・p.8 1(2) モル濃度 → 手書きは「0.025」。これは(1)のmolです。<b>正しくは 0.025÷0.100＝0.25 mol/L</b>。<br>
+ノートの答えを直しておきましょう。</div>
+<ul>
+<li><b>小さい数字を変えてしまう</b>(H₂Oを H₂O₂ に変える、など) → 変えていいのは前の係数だけ。</li>
+<li><b>質量の比＝係数の比</b>と思ってしまう → 係数の比は<b>molの比</b>。質量は、molにモル質量をかけて出す。</li>
+<li><b>mLのまま計算</b>してしまう → モル濃度は、Lで計算。</li>
+<li><b>O₂のモル質量を16</b>にしてしまう → O₂は32。</li>
+<li><b>分数の係数のまま</b>終わる → 全部を何倍かして、整数にする。</li>
+</ul>
+</section>
+
+<section><h2>テスト範囲(プリントのメモ)</h2>
+<p>・授業プリント p5〜p12(4枚)<br>・リードα化学基礎 p47 基礎CHECK 4〜8、p48〜p50<br>・<b>授業プリントは、化学基礎の考査当日までに必ず提出すること!</b></p>
+<p style="color:var(--soft);font-size:13px">※解説は、プリントの内容をもとにして、わかりやすく書いたものです。先生の説明とちがうところは、ノートを優先してください。</p>
+</section>
+</div></body></html>
