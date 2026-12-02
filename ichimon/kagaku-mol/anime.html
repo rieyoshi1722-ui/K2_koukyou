@@ -16,7 +16,8 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 .panel{display:flex;flex-direction:column;padding:8px 10px}
 .ttl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:var(--g);font-size:clamp(14px,4.6vh,19px);line-height:1.3;margin:0 0 4px}
 .lines{flex:1;overflow:auto;font-size:clamp(11.5px,3.7vh,14.5px);line-height:1.6;min-height:0}
-.lines p{margin:0 0 .45em;animation:fin .5s both}
+.lines p{margin:0 0 .45em;opacity:0}.lines p.show{opacity:1;animation:fin .5s both}
+.ttlrow{display:flex;gap:4px;align-items:flex-start}.ttlrow .ttl{flex:1}.sb{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--gbg);color:var(--g);font-size:15px;cursor:pointer;padding:0}.sb.off{opacity:.55}
 .lines .w{background:var(--ngbg);color:var(--ng);border-radius:8px;padding:3px 7px;font-weight:700}
 .lines .k{background:var(--key);color:var(--keyink);border-radius:8px;padding:3px 7px;font-weight:700}
 .nav{display:flex;gap:6px;align-items:center;margin-top:4px}
@@ -82,13 +83,13 @@ th,td{border:1px solid var(--line);padding:3px 10px;text-align:center}th{backgro
 @keyframes tilt{from{transform:rotate(0)}to{transform:rotate(-90deg)}}
 @media (orientation:portrait){#rot{display:flex}}
 @media (max-width:760px){#app{grid-template-columns:1.7fr 1fr}.eq.wide{--a:calc(min(8.6vh,34px,4.4vw)*.62)}.eq .op{margin:0 -1px}.cnt{padding:2px 6px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lines p.show{opacity:1}}
 </style></head><body>
 <div id="rot"><span>📱</span>スマホを<br>横向きにしてね</div>
 <div id="app">
  <div class="stage in" id="stage"></div>
  <div class="panel">
-  <h1 class="ttl" id="ttl"></h1>
+  <div class="ttlrow"><h1 class="ttl" id="ttl"></h1><button class="sb" id="rep" aria-label="もう一度、音声を聞く" title="もう一度聞く">🔁</button><button class="sb" id="snd" aria-label="音声のオン・オフ" title="音声オン・オフ">🔊</button></div>
   <div class="lines" id="lines"></div>
   <div class="nav"><button class="prev" id="prev">◀ 戻る</button><button class="next" id="next">次へ ▶</button></div>
   <div class="dots" id="dots"></div>
@@ -149,6 +150,31 @@ var STEPS=[
  {t:'係数は「molの比」',l:['2 : 1 : 2 は、分子の数の比です。','molの比も、同じ 2 : 1 : 2。',['k','水素2molと酸素1molで、水2molができる。'],'これが、量の計算のカギになります。'],s:function(){var c=[2,1,2];return eq(W,c)+'<table><tr><th></th><th>2H₂</th><th>O₂</th><th>2H₂O</th></tr><tr><th>分子の数</th><td>2個</td><td>1個</td><td>2個</td></tr><tr><th>物質量</th><td>2 mol</td><td>1 mol</td><td>2 mol</td></tr></table>'}},
  {t:'自分でやってみよう',l:[],inter:1,s:function(){return ''}}
 ];
+var tts='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined',snd=true,voice=null,nar=0,curTexts=[];
+function pickVoice(){var v=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)});voice=v.filter(function(x){return /kyoko|nanami|haruka|o-ren|google|female/i.test(x.name)})[0]||v[0]||null}
+if(tts){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){t=t.replace(/CH₄/g,'シーエイチフォー').replace(/CO₂/g,'シーオーツー').replace(/H₂O/g,'エイチツーオー').replace(/H₂/g,'エイチツー').replace(/O₂/g,'オーツー').replace(/[HOC]/g,function(c){return {H:'エイチ',O:'オー',C:'シー'}[c]});
+ return t.replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/＋/g,' プラス ').replace(/→/g,' から ').replace(/個/g,'こ').replace(/・/g,'、').replace(/mol/g,'モル').replace(/[①-⑨]/g,'').replace(/[◯✕]/g,'')}
+function showLine(i){var p=document.getElementById('ln'+i);if(p)p.classList.add('show')}
+function speakOnly(t){if(!tts||!snd)return;try{speechSynthesis.cancel()}catch(e){}setTimeout(function(){var u=new SpeechSynthesisUtterance(say(t));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u)},80)}
+function startLines(texts,speak){var my=++nar,failed=false,shown=0;
+ if(tts){try{speechSynthesis.cancel()}catch(e){}}
+ function timed(from){for(var i=from;i<texts.length;i++)(function(k){setTimeout(function(){if(my===nar)showLine(k)},250+(k-from)*700)})(i)}
+ if(!(tts&&snd&&speak)){timed(0);return}
+ setTimeout(function(){if(my===nar&&shown===0){failed=true;try{speechSynthesis.cancel()}catch(e){}timed(0)}},2500);
+ function go(i){if(my!==nar||failed||i>=texts.length)return;var u=new SpeechSynthesisUtterance(say(texts[i]));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;
+  u.onstart=function(){shown++;showLine(i)};
+  u.onend=function(){setTimeout(function(){go(i+1)},250)};
+  u.onerror=function(){if(my===nar){for(var k=i;k<texts.length;k++)showLine(k)}};
+  speechSynthesis.speak(u)}
+ setTimeout(function(){go(0)},80)}
+function setSnd(on){snd=on;$('snd').textContent=on?'🔊':'🔇';$('snd').classList.toggle('off',!on)}
+if(!tts){$('snd').style.display='none';$('rep').style.display='none'}
+$('snd').onclick=function(){setSnd(!snd);if(!snd){nar++;try{speechSynthesis.cancel()}catch(e){}curTexts.forEach(function(_,i){showLine(i)})}else renarrate()};
+$('rep').onclick=function(){setSnd(true);renarrate()};
+function renarrate(){var s=STEPS[cur];if(s.inter){speakOnly('プラスマイナスのボタンで、係数をかえて、左右の原子の数をそろえよう。');return}
+ document.querySelectorAll('#lines p').forEach(function(p){p.classList.remove('show')});startLines(curTexts,true)}
+var lastOk=false;
 var cur=0;
 function closer(){return RX[interRx]}
 function interHTML(){var rx=closer();return eq(rx,interCo,{ctrl:1})+cnts(rx,interCo)}
@@ -157,7 +183,8 @@ function interStatus(){var rx=closer(),t=tally(rx,interCo),ok=t.every(function(x
  stg.classList.remove('win');
  if(!ok){s.className='st ng';s.textContent='まだ合っていないよ。✕のところを見てね。'}
  else if(g>1){s.className='st mid';s.textContent='そろったけど、もっと小さい数にできるよ。'}
- else{s.className='st ok';s.textContent='🎉 せいかい！ 左右の原子の数がそろったよ。';stg.classList.add('win')}
+ else{s.className='st ok';s.textContent='🎉 せいかい！ 左右の原子の数がそろったよ。';stg.classList.add('win');if(!lastOk)speakOnly('せいかい！ 左右の原子の数がそろったよ。')}
+ lastOk=ok&&g<=1;
  $('hint').textContent=hint?'💡 '+rx.hint:'ヒントを見る'}
 function interPanel(){
  var h='<div class="tabs">'+Object.keys(RX).map(function(k){return '<button data-rx="'+k+'" class="'+(k===interRx?'on':'')+'">'+RX[k].name+'</button>'}).join('')+'</div>';
@@ -165,7 +192,7 @@ function interPanel(){
  $('lines').innerHTML=h}
 function bindInter(){
  $('stage').onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i;interCo[i]=Math.max(1,Math.min(6,interCo[i]+ +b.dataset.d));$('stage').className='stage';$('stage').innerHTML=interHTML();interStatus()};
- $('lines').onclick=function(e){var t=e.target.closest('button[data-rx]');if(t){interRx=t.dataset.rx;interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();$('stage').className='stage in';$('stage').innerHTML=interHTML();interStatus();return}
+ $('lines').onclick=function(e){var t=e.target.closest('button[data-rx]');if(t){interRx=t.dataset.rx;lastOk=false;interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();$('stage').className='stage in';$('stage').innerHTML=interHTML();interStatus();return}
   if(e.target.id==='hint'){hint=!hint;interStatus()}}}
 function render(){
  motionTimers.forEach(clearTimeout);motionTimers=[];
@@ -173,10 +200,11 @@ function render(){
  $('ttl').textContent=s.t;
  st.onclick=null;$('lines').onclick=null;
  st.className='stage in'+(s.win?' win':'');
- if(s.inter){interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();st.innerHTML=interHTML();interStatus();bindInter()}
+ if(s.inter){interCo=closer().L.concat(closer().R).map(function(){return 1});hint=false;interPanel();st.innerHTML=interHTML();lastOk=false;interStatus();bindInter();curTexts=[];nar++;speakOnly('プラスマイナスのボタンで、係数をかえて、左右の原子の数をそろえよう。')}
  else{st.innerHTML=s.s();
-  $('lines').innerHTML=s.l.map(function(x,i){var c='',t=x;if(Array.isArray(x)){c=x[0];t=x[1]}
-   return '<p class="'+c+'" style="animation-delay:'+(0.25+i*0.7)+'s">'+t+'</p>'}).join('');
+  curTexts=s.l.map(function(x){return Array.isArray(x)?x[1]:x});
+  $('lines').innerHTML=s.l.map(function(x,i){var c=Array.isArray(x)?x[0]:'',t=Array.isArray(x)?x[1]:x;return '<p id="ln'+i+'" class="'+c+'">'+t+'</p>'}).join('');
+  startLines(curTexts,true);
   if(s.after)s.after()}
  $('prev').disabled=cur===0;
  $('next').textContent=cur===STEPS.length-1?'はじめから ↺':'次へ ▶';
