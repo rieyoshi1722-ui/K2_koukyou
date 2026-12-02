@@ -156,7 +156,7 @@ if(tts){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function say(t){t=t.replace(/CH₄/g,'シーエイチフォー').replace(/CO₂/g,'シーオーツー').replace(/H₂O/g,'エイチツーオー').replace(/H₂/g,'エイチツー').replace(/O₂/g,'オーツー').replace(/[HOC]/g,function(c){return {H:'エイチ',O:'オー',C:'シー'}[c]});
  return t.replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/(\d)\s*:\s*(\d)/g,'$1対$2').replace(/＋/g,' プラス ').replace(/→/g,' から ').replace(/個/g,'こ').replace(/・/g,'、').replace(/mol/g,'モル').replace(/[①-⑨]/g,'').replace(/[◯✕]/g,'')}
 function showLine(i){var p=document.getElementById('ln'+i);if(p)p.classList.add('show')}
-function speakOnly(t){if(!tts||!snd)return;try{speechSynthesis.cancel()}catch(e){}setTimeout(function(){var u=new SpeechSynthesisUtterance(say(t));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u)},80)}
+function speakOnly(t){if(!tts||!snd)return;try{speechSynthesis.cancel()}catch(e){}var u=new SpeechSynthesisUtterance(say(t));u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u)}
 function startLines(texts,speak){var my=++nar,failed=false,shown=0;
  if(tts){try{speechSynthesis.cancel()}catch(e){}}
  function timed(from){for(var i=from;i<texts.length;i++)(function(k){setTimeout(function(){if(my===nar)showLine(k)},250+(k-from)*700)})(i)}
@@ -167,7 +167,9 @@ function startLines(texts,speak){var my=++nar,failed=false,shown=0;
   u.onend=function(){setTimeout(function(){go(i+1)},250)};
   u.onerror=function(){if(my===nar){for(var k=i;k<texts.length;k++)showLine(k)}};
   speechSynthesis.speak(u)}
- setTimeout(function(){go(0)},80)}
+ go(0)}
+function unlock(){if(!tts)return;try{var u=new SpeechSynthesisUtterance('あ');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('pointerdown',unlock,{once:true,capture:true});
 function setSnd(on){snd=on;$('snd').textContent=on?'🔊':'🔇';$('snd').classList.toggle('off',!on)}
 if(!tts){$('snd').style.display='none';$('rep').style.display='none'}
 $('snd').onclick=function(){setSnd(!snd);if(!snd){nar++;try{speechSynthesis.cancel()}catch(e){}curTexts.forEach(function(_,i){showLine(i)})}else renarrate()};
